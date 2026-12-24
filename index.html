@@ -1,426 +1,274 @@
-<!DOCTYPE html>
-<!--
-
-//-->
+<!doctype html>
 <html lang="ja">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" id="jquery-js"></script>
-	<link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
-	<script src="js/garlic.js" id="jquery-js"></script>
-	<title>リーサルカンパニー子会社</title>
-	<style>
-		main > .container {
-			padding: 54px 0 0;
-		}
-	</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リーサルカンパニー子会社｜Lethal Company マップ・屋内の敵出現率・タイマー</title>
+<meta name="description" content="Lethal Companyのプレイ中に使える早見表。12の行き先の地図や注意点、屋内の敵出現率を確認できます。ゲーム内時刻のタイマーとターミナルコマンドのコピー機能付き。掲載データはv64時点。">
+<link rel="canonical" href="https://tools.ranger0.com/lethal/">
+<link rel="icon" href="./favicon.ico">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#edf5f6;--grid:#dae9ed;--ink:#203e54;--line:#92b1bf;--paper:#fff;--soft:#e2f0f6;--bar:#197d85;--nav:#dcecf4;--accent:#ffce70;--head:#254e68;color-scheme:light}
+:root.dark{--bg:#0e1c26;--grid:#182a37;--ink:#e1eef2;--line:#48687a;--paper:#162a38;--soft:#1d3647;--bar:#60d7ca;--nav:#162e40;--head:#244862;color-scheme:dark}
+body{margin:0;color:var(--ink);font:15px/1.45 Arial,"Meiryo",sans-serif;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+header{background:var(--nav);border-bottom:3px double var(--line)}
+.wrap{width:min(1540px,97%);margin:auto}
+header .wrap,h2,.row,footer{display:flex;align-items:center;gap:9px}
+header .wrap{padding:7px 0}
+h1,h2{margin:0;font-size:18px}
+header img{border-radius:50%;border:1px solid var(--head)}
+a{color:inherit;text-underline-offset:3px}
+header a{margin-left:auto}
+button,select,input{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px;min-width:0;padding:6px 10px}
+button,select{cursor:pointer;font-weight:bold}
+button{box-shadow:0 2px var(--line)}
+button:hover,button:focus-visible{border-color:var(--bar);background:var(--soft)}
+:focus-visible{outline:3px solid #db8011;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 0 #103e531c;border-radius:6px;min-width:0}
+.tools,.board{display:grid;gap:12px;margin-top:12px}
+.tools{grid-template-columns:auto 1fr}
+.clock{padding:8px 14px;background:#15364a;color:white;gap:7px}
+.clock button{background:#274e64;border-color:#608096;box-shadow:none;color:white}
+.clock button:hover{background:#416580}
+#toggle{background:var(--accent);color:#192e40;min-width:76px}
+#time{font:bold 42px/1 monospace;letter-spacing:-2px;margin-right:6px;color:#a0f6e6}
+#time.late{color:var(--accent)}
+.commands{padding:8px 12px;gap:8px}
+.commands button{flex:1;font:600 15px monospace;white-space:nowrap;min-height:37px}
+.commands button:after{content:'⧉';margin-left:8px;color:var(--bar)}
+small,footer{font-size:13px}
+#maps{display:flex;gap:5px;margin-top:12px}
+#maps button{flex:auto;padding:7px 5px;border-top:3px solid var(--group);font-size:14px}
+#maps button[aria-pressed=true]{background:var(--head);color:white;border-top-color:var(--accent);box-shadow:0 2px var(--accent)}
+.board{grid-template-columns: minmax(0,1.85fr) minmax(335px,1fr);align-items:start}
+h2{background:var(--head);border-radius:5px 5px 0 0;color:white;padding:0 12px;height:40px;font-size:16px}
+h2 small,h2 button{margin-left:auto;font-weight:normal}
+h2 button{color:white;background:transparent;box-shadow:none;padding:3px 9px;font-size:14px}
+h2 button:hover,h2 button:focus-visible{background:#15364a}
+#map{display:block;width:100%;height:clamp(260px,min(35vw,calc(100svh - 345px)),570px);background:#122839;object-fit:contain;cursor:zoom-in}
+#notes{white-space:pre-line;margin:0;padding:8px 12px;border-left:5px solid var(--accent)}
+.weather{padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 13px;background:var(--soft);border-top:1px solid var(--line)}
+#enemies{list-style:none;margin:0;padding:0}
+#enemies li{display:grid;align-items:center;grid-template-columns:auto 1.25fr 1fr 64px;gap:8px;padding:0 10px;height:clamp(29px,calc((100svh - 246px)/15),49px);font-size:clamp(14px,1.15vw,17px)}
+#enemies li:nth-child(even){background:var(--soft)}
+#enemies img{width:clamp(25px,3.5vh,40px);height:clamp(25px,3.5vh,40px);object-fit:contain}
+#enemies b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:8px;background:var(--line);border-radius:2px}
+.track i{display:block;height:100%;background:var(--bar);border-radius:2px}
+#empty{padding:16px;text-align:center}
+footer{flex-wrap:wrap;padding:12px 0}
+footer a:first-of-type{margin-left:auto}
+dialog{border:0;padding:0;width:98vw;max-width:none;background:#122839;color:white;max-height:98dvh}
+dialog::backdrop{background:#000c}
+dialog .row{padding:8px;justify-content:flex-end}
+dialog button{background:#254e68;box-shadow:none}
+dialog button:hover{background:#416580}
+#viewer{overflow:auto;height:calc(96dvh - 60px)}
+#large{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#viewer.zoom img{width:max(155%,1200px);height:auto;cursor:zoom-out}
+#feedback{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#15364a;color:white;border-radius:5px;pointer-events:none}
+#feedback:not(:empty){padding:9px 18px}
+@media(max-width:1120px){
+ .commands{display:grid;grid-template-columns:1fr 1fr}.commands small{display:none}
+ #maps{display:grid;grid-template-columns:repeat(6,1fr)}
+ #enemies li{height:clamp(29px,calc((100svh - 320px)/15),48px)}
+}
+@media(max-width:850px){
+ .tools,.board{grid-template-columns:1fr}
+ .clock{justify-content:center}
+ .commands{grid-template-columns:repeat(4,1fr)}
+ #maps{grid-template-columns:repeat(4,1fr)}
+ #map{height:auto;aspect-ratio:16/9}
+ #enemies li{height:40px}
+ header .wrap{flex-wrap:wrap}
+}
+@media(max-width:620px){
+ .wrap{width:96%}h1{font-size:15px}header img{width:25px;height:25px}
+ header a{order:3;width:100%;font-size:13px}
+ #theme{margin-left:auto;font-size:13px}
+ .commands{grid-template-columns:1fr 1fr;padding:7px}
+ #maps{grid-template-columns:repeat(3,1fr)}
+ #maps button{font-size:12px;padding:8px 0}
+ .clock{display:grid;grid-template-columns:repeat(4,1fr);padding:7px}
+ #time{grid-column:1/-1;text-align:center;font-size:36px}
+ .clock button{font-size:13px;padding:8px 0}#toggle{min-width:0}
+ footer a:first-of-type{margin:0}
+ #enemies li{grid-template-columns:28px 120px 1fr 52px;gap:5px}
+ #enemies img{width:27px;height:27px}
+}
+</style>
 </head>
 <body>
-	<header>
-		<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark p-1">
-			<span class="navbar-brand">リーサルカンパニー子会社</span>
-		</nav>
-	</header>
-	<main role="main" class="flex-shrink-0">
-		<div class="container">
-			<div class="row">
-				<div class="col-8">
-					<div class="row">
-						<div class="col-3">
-							<p>タイマー</p>
-							<p id="time" style="display:none;"></p>
-							<p id="le_time">07:40</p>
-							<div id="buttons">
-								<input id="start" type="button" value="start">
-								<input id="reset" type="button" value="reset">
-							</div>
-						</div>
-						<div class="col-sm" style="height: 450px;">
-							<form id="lethal" data-persist="garlic" method="post">
-								<p>
-									マップ：
-									<select id="map" name="map" class="garlic-auto-save">
-									</select>
-								</p>
-							</form>
-							<p id="map_img"></p>
-							<p id="map_comment"></p>
-						</div>
-					</div>
-					<table class="table table-hover table-sm ">
-						<tbody>
-							<tr>
-								<td id="tab1">天気：Flooded(洪水) Eclipsed(日食) Stormiy(嵐) Rainy(大雨) Foggy(霧)</td>
-							</tr>
-							<tr>
-								<td id="tab2">1秒あたりゲーム内1.4分 扉が開くのは07:40</td>
-							</tr>
-							<tr>
-								<td id="tab3">コマンド系
-									<input type="text" id="scan" size="1" value="scan" /> <button class="btn btn-outline-primary btn-sm" onclick="copy('scan');">c</button> / 
-									<input type="text" id="transmit"  size="4" value="transmit" /> <button class="btn btn-outline-primary btn-sm" onclick="copy('transmit');">c</button> / 
-									<input type="text" id="view"  size="8" value="view monitor" /> <button class="btn btn-outline-primary btn-sm" onclick="copy('view');">c</button> / 
-									<input type="text" id="flash"  size="8" value="flash " /> <button class="btn btn-outline-primary btn-sm" onclick="copy('flash');">c</button>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-				<div class="col-4">
-					<table class="table table-hover table-sm" style="table-layout: fixed;">
-						<tbody id="enemy_data">
-							<tr>
-								<td id="test"></td>
-							</tr>
-						</tbody>
-					</table>
-					<p>v64版時点の情報となります</p>
-					<!--<p id="testnum"></p>//-->
-					<p>
-						・主な情報元<br />
-						<a href="https://lethal-company.fandom.com/wiki/Lethal_Company_Wiki">Lethal Company Wiki | Fandom</a><br />
-						<a href="https://www.youtube.com/@canabo1221/videos">かなぼ - Youtube</a><br />
-					</p>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm">
-				</div>
-			</div>
-			<script>
-				//データセット
-				var map_data = [
-					{"name" : "71-Gordion"      , "nn" : "com", "col" : "FFEFCA" , "img" : "Gordionmap.png" ,"comment" : "敵無し 売り場の近くは騒ぐとたまに勝手に開く"},
-					{"name" : "Experimentation" , "nn" : "exp", "col" : "DAFFD4" , "img" : "Experimentationmap.png" ,"comment" : "Forest Keeper／Old Birdは稀"},
-					{"name" : "Assurance"       , "nn" : "ass", "col" : "DAFFD4" , "img" : "Assurancemap.png" ,"comment" : "Forest Keeperは稀"},
-					{"name" : "Vow"             , "nn" : "vow", "col" : "DAFFD4" , "img" : "Vowmap.png" ,"comment" : "Forest Keeper高確率<br />屋内はBracken率がやや高い"},
-					{"name" : "Offense"         , "nn" : "off", "col" : "BBF3FF" , "img" : "Offensemap.png" ,"comment" : "Forest Keeper／Old Birdは稀"},
-					{"name" : "March"           , "nn" : "mar", "col" : "BBF3FF" , "img" : "Marchmap.png" ,"comment" : "FIRE：左下坂道 右下壁 右上山<br />Forest Keeper率そこそこ<br />屋内はBracken率がやや高い"},
-					{"name" : "Adamance"        , "nn" : "ada", "col" : "BBF3FF" , "img" : "Adamance_moon.png" ,"comment" : "外はBaboon Hawk塗れ<br />Forest Keeperもそこそこ Old Birdは稀"},
-					{"name" : "Embrion"         , "nn" : "emb", "col" : "FFD1FC" , "img" : "Embrion_Map.png" ,"comment" : "Forest Keeper稀 Old Bird超高確率"},
-					{"name" : "Rend"            , "nn" : "ren", "col" : "FFD1FC" , "img" : "Rend_Map_Log_Update_2024011.png" ,"comment" : "Forest Keeperそこそこ"},
-					{"name" : "Dine"            , "nn" : "din", "col" : "FFD1FC" , "img" : "Dine_map.png" ,"comment" : "Forest Keeper率高め Old Bird稀<br />屋内は執事大量"},
-					{"name" : "Titan"           , "nn" : "tit", "col" : "FFD1FC" , "img" : "Titan_Map_Log_Update_20240110.png" ,"comment" : "Forest Keeper率そこそこ Old Bird稀"},
-					{"name" : "Artifice"        , "nn" : "art", "col" : "FFD1FC" , "img" : "Artifice_Moon.png" ,"comment" : "Forest Keeperそこそこ Old Bird率高め"},
-				];
+<header><div class="wrap">
+<img src="/weld-logo.ico" width="32" height="32" alt="">
+<h1>リーサルカンパニー子会社</h1>
+<a href="/">Weld Laboへ戻る</a><button id="theme">ダーク表示</button>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<div class="panel row clock" role="group" aria-label="ゲーム内時刻">
+<span id="time">07:40</span>
+<button id="toggle">開始</button><button id="minus">−10分</button><button id="plus">＋10分</button><button id="reset">リセット</button>
+</div>
+<div class="panel row commands" role="group" aria-label="ターミナルコマンドをコピー">
+<small>コマンド<br>コピー</small>
+<button>scan</button><button>transmit</button><button>view monitor</button><button>flash</button>
+</div>
+</div>
+<div id="maps" role="group" aria-label="行き先"></div>
+<div class="board">
+<section class="panel">
+<h2><span id="moon"></span><button id="expand">地図を拡大 ↗</button></h2>
+<img id="map" alt="">
+<p id="notes"></p>
+<div class="weather"><b>天候</b><span>Flooded（洪水）</span><span>Eclipsed（日食）</span><span>Stormy（嵐）</span><span>Rainy（大雨）</span><span>Foggy（霧）</span></div>
+</section>
+<section class="panel">
+<h2>屋内の敵出現率 <small>v64 時点</small></h2>
+<ul id="enemies"></ul>
+<p id="empty" hidden>屋内の敵は出現しません</p>
+</section>
+</div>
+<footer>扉が開く時刻は07:40 ／ 実時間1秒でゲーム内1.4分（目安）
+<a href="https://lethal-company.fandom.com/wiki/Lethal_Company_Wiki">Lethal Company Wiki</a>
+<a href="https://www.youtube.com/@canabo1221/videos">かなぼ - YouTube</a></footer>
+</main>
+<dialog aria-label="拡大地図">
+<div class="row"><button id="zoom">さらに拡大</button><button id="close">閉じる ×</button></div>
+<div id="viewer"><img id="large" alt=""></div>
+</dialog>
+<div role="status" id="feedback"></div>
+<script>
+const moons = [
+{"name": "71-Gordion", "nn": "com", "col": "FFEFCA", "img": "Gordionmap.png", "comment": "敵無し 売り場の近くは騒ぐとたまに勝手に開く", "rows": {}},
+{"name": "Experimentation", "nn": "exp", "col": "DAFFD4", "img": "Experimentationmap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Bunker Spider": "25.55", "Snare Flea": "22.47", "Hygrodere": "13.66", "Hoarding Bug": "12.33", "Spore Lizard": "12.33", "Thumper": "7.05", "Bracken": "5.73", "Ghost Girl": "0.44", "Nutcracker": "0.44"}},
+{"name": "Assurance", "nn": "ass", "col": "DAFFD4", "img": "Assurancemap.png", "comment": "Forest Keeperは稀", "rows": {"Snare Flea": "25.91", "Hoarding Bug": "21.73", "Bunker Spider": "19.22", "Maneater": "9.47", "Hygrodere": "7.8", "Thumper": "6.69", "Bracken": "3.9", "Spore Lizard": "3.9", "Barber": "0.84", "Ghost Girl": "0.28", "Nutcracker": "0.28"}},
+{"name": "Vow", "nn": "vow", "col": "DAFFD4", "img": "Vowmap.png", "comment": "Forest Keeper高確率\n屋内はBracken率がやや高い", "rows": {"Bracken": "22.22", "Hoarding Bug": "17.5", "Snare Flea": "13.33", "Maneater": "14.72", "Bunker Spider": "11.11", "Hygrodere": "7.78", "Spore Lizard": "5.28", "Barber": "4.38", "Thumper": "2.5", "Coil-Head": "1.67"}},
+{"name": "Offense", "nn": "off", "col": "BBF3FF", "img": "Offensemap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Thumper": "24.12", "Bunker Spider": "19.3", "Hygrodere": "14.04", "Snare Flea": "11.84", "Coil-Head": "10.96", "Maneater": "7.46", "Hoarding Bug": "7.02", "Spore Lizard": "3.07", "Bracken": "1.32", "Nutcracker": "0.88"}},
+{"name": "March", "nn": "mar", "col": "BBF3FF", "img": "Marchmap.png", "comment": "FIRE：左下坂道 右下壁 右上山\nForest Keeper率そこそこ\n屋内はBracken率がやや高い", "rows": {"Thumper": "23.49", "Bunker Spider": "20.32", "Bracken": "17.78", "Snare Flea": "12.06", "Hoarding Bug": "11.43", "Hygrodere": "4.76", "Coil-Head": "3.17", "Spore Lizard": "2.86", "Maneater": "2.86", "Nutcracker": "0.95", "Jester": "0.32"}},
+{"name": "Adamance", "nn": "ada", "col": "BBF3FF", "img": "Adamance_moon.png", "comment": "外はBaboon Hawk塗れ\nForest Keeperもそこそこ Old Birdは稀", "rows": {"Thumper": "16.5", "Bunker Spider": "15.27", "Hoarding Bug": "14.04", "Maneater": "10.59", "Snare Flea": "10.34", "Bracken": "9.85", "Spore Lizard": "8.13", "Hygrodere": "4.19", "Coil-Head": "2.46", "Butler": "2.46", "Nutcracker": "1.97", "Jester": "1.72", "Masked": "1.23", "Barber": "0.74", "Ghost Girl": "0.49"}},
+{"name": "Embrion", "nn": "emb", "col": "FFD1FC", "img": "Embrion_Map.png", "comment": "Forest Keeper稀 Old Bird超高確率", "rows": {"Hoarding Bug": "27.13", "Hygrodere": "13.25", "Barber": "11.36", "Spore Lizard": "11.04", "Thumper": "9.46", "Coil-Head": "7.89", "Bunker Spider": "7.26", "Nutcracker": "6.94", "Snare Flea": "4.73", "Bracken": "0.95"}},
+{"name": "Rend", "nn": "ren", "col": "FFD1FC", "img": "Rend_Map_Log_Update_2024011.png", "comment": "Forest Keeperそこそこ", "rows": {"Nutcracker": "24.1", "Jester": "14.46", "Bracken": "12.29", "Bunker Spider": "10.36", "Coil-Head": "10.36", "Snare Flea": "7.47", "Masked": "6.02", "Ghost Girl": "4.95", "Butler": "4.34", "Barber": "2.65", "Spore Lizard": "1.69", "Hygrodere": "\t1.45"}},
+{"name": "Dine", "nn": "din", "col": "FFD1FC", "img": "Dine_map.png", "comment": "Forest Keeper率高め Old Bird稀\n屋内は執事大量", "rows": {"Butler": "27.91", "Barber": "13.95", "Hoarding Bug": "8.14", "Jester": "6.98", "Nutcracker": "6.98", "Bracken": "5.81", "Coil-Head": "5.81", "Bunker Spider": "4.65", "Snare Flea": "4.65", "Ghost Girl": "3.49", "Spore Lizard": "3.49", "Thumper": "3.49", "Hygrodere": "\t2.33", "Maneater": "2.33"}},
+{"name": "Titan", "nn": "tit", "col": "FFD1FC", "img": "Titan_Map_Log_Update_20240110.png", "comment": "Forest Keeper率そこそこ Old Bird稀", "rows": {"Jester": "12.84", "Nutcracker": "12.84", "Bracken": "11.21", "Bunker Spider": "10.67", "Coil-Head": "10.67", "Snare Flea": "9.76", "Thumper": "9.76", "Hoarding Bug": "6.87", "Masked": "5.79", "Hygrodere": "3.62", "Ghost Girl": "3.07", "Spore Lizard": "2.89"}},
+{"name": "Artifice", "nn": "art", "col": "FFD1FC", "img": "Artifice_Moon.png", "comment": "Forest Keeperそこそこ Old Bird率高め", "rows": {"Bunker Spider": "8.29", "Bracken": "8.29", "Nutcracker": "8.29", "Hoarding Bug": "7.87", "Thumper": "7.62", "Jester": "7.62", "Butler": "7.54", "Spore Lizard": "7.46", "Masked": "7.37", "Coil-Head": "7.13", "Snare Flea": "6.38", "Hygrodere": "6.05", "Barber": "3.73", "Maneater": "3.48", "Ghost Girl": "2.9"}}
+];
+const get = id => document.getElementById(id);
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('lethal.'+key)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem('lethal.'+key, JSON.stringify(value)); } catch {}
+}
+function theme(dark) {
+  document.documentElement.classList.toggle('dark',dark);
+  get('theme').textContent = dark ? 'ライト表示' : 'ダーク表示';
+}
+theme(read('dark',matchMedia('(prefers-color-scheme: dark)').matches));
+get('theme').onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  theme(dark);
+  save('dark',dark);
+};
 
-				for (let i = 0; i < map_data.length; i++) {
-					$('#map').append('<option value="' +i+ '" style="background:#' + map_data[i].col +';">'+map_data[i].name+'</option>');
-				}
+function selectMoon(m) {
+  save('moon',m.nn);
+  for (const b of get('maps').children) b.setAttribute('aria-pressed',b.textContent===m.name);
+  get('moon').textContent=m.name;
+  get('map').src='img/map/'+m.img;
+  get('map').alt=m.name+' の地図';
+  get('notes').textContent=m.comment;
+  const rows=Object.entries(m.rows).sort((a,b)=>b[1]-a[1]);
+  get('empty').hidden=rows.length!==0;
+  get('enemies').replaceChildren(...rows.map(([name,rate])=>{
+    const li=document.createElement('li');
+    const icon=new Image();
+    icon.src='img/ent/'+name+'.png';
+    icon.alt='';
+    const bar=document.createElement('span');
+    bar.className='track';
+    const fill=document.createElement('i');
+    // Same scale on every moon, 30% spans the track.
+    fill.style.width=Math.min(100,Number(rate)*100/30)+'%';
+    bar.append(fill);
+    const value=document.createElement('b');
+    value.textContent=rate+'%';
+    li.append(icon,name,bar,value);
+    return li;
+  }));
+}
+for (const m of moons) {
+  const button=document.createElement('button');
+  button.textContent=m.name;
+  button.style.setProperty('--group','#'+m.col);
+  button.onclick=()=>selectMoon(m);
+  get('maps').append(button);
+}
+const last=read('moon','exp');
+selectMoon(moons.find(m=>m.nn===last)||moons[1]);
 
-				var enemy_data_in = new Object();
-				enemy_data_in.com = [
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
+const dialog=document.querySelector('dialog');
+function zoom(on) {
+  get('viewer').classList.toggle('zoom',on);
+  get('zoom').textContent=on?'全体表示':'さらに拡大';
+}
+get('map').onclick=get('expand').onclick=()=>{
+  get('large').src=get('map').src;
+  get('large').alt=get('map').alt;
+  zoom(false);
+  dialog.showModal();
+};
+get('large').onclick=get('zoom').onclick=()=>zoom(!get('viewer').classList.contains('zoom'));
+get('close').onclick=()=>dialog.close();
 
-				enemy_data_in.exp = [
-					{"name" : "Bunker Spider" , "per" : "25.55"},
-					{"name" : "Snare Flea" , "per" : "22.47"},
-					{"name" : "Hygrodere" , "per" : "13.66"},
-					{"name" : "Hoarding Bug" , "per" : "12.33"},
-					{"name" : "Spore Lizard" , "per" : "12.33"},
-					{"name" : "Thumper" , "per" : "7.05"},
-					{"name" : "Bracken" , "per" : "5.73"},
-					{"name" : "Ghost Girl" , "per" : "0.44"},
-					{"name" : "Nutcracker" , "per" : "0.44"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
+let feedback;
+for (const button of document.querySelectorAll('.commands button')) {
+  const cmd=button.textContent;
+  button.setAttribute('aria-label',cmd+' をコピー');
+  button.onclick=async()=>{
+    const text=cmd==='flash'?'flash ':cmd;
+    try { await navigator.clipboard.writeText(text); }
+    catch { window.prompt('コマンドをコピーしてください',text); return; }
+    clearTimeout(feedback);
+    get('feedback').textContent=cmd+' をコピーしました';
+    feedback=setTimeout(()=>get('feedback').textContent='',1300);
+  };
+}
 
-				enemy_data_in.ass = [
-					{"name" : "Snare Flea" , "per" : "25.91"},
-					{"name" : "Hoarding Bug" , "per" : "21.73"},
-					{"name" : "Bunker Spider" , "per" : "19.22"},
-					{"name" : "Maneater" , "per" : "9.47"},
-					{"name" : "Hygrodere" , "per" : "7.8"},
-					{"name" : "Thumper" , "per" : "6.69"},
-					{"name" : "Bracken" , "per" : "3.9"},
-					{"name" : "Spore Lizard" , "per" : "3.9"},
-					{"name" : "Barber" , "per" : "0.84"},
-					{"name" : "Ghost Girl" , "per" : "0.28"},
-					{"name" : "Nutcracker" , "per" : "0.28"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.vow = [
-					{"name" : "Bracken" , "per" : "22.22"},
-					{"name" : "Hoarding Bug" , "per" : "17.5"},
-					{"name" : "Snare Flea" , "per" : "13.33"},
-					{"name" : "Maneater" , "per" : "14.72"},
-					{"name" : "Bunker Spider" , "per" : "11.11"},
-					{"name" : "Hygrodere" , "per" : "7.78"},
-					{"name" : "Spore Lizard" , "per" : "5.28"},
-					{"name" : "Barber" , "per" : "4.38"},
-					{"name" : "Thumper" , "per" : "2.5"},
-					{"name" : "Coil-Head" , "per" : "1.67"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.off = [
-					{"name" : "Thumper" , "per" : "24.12"},
-					{"name" : "Bunker Spider" , "per" : "19.3"},
-					{"name" : "Hygrodere" , "per" : "14.04"},
-					{"name" : "Snare Flea" , "per" : "11.84"},
-					{"name" : "Coil-Head" , "per" : "10.96"},
-					{"name" : "Maneater" , "per" : "7.46"},
-					{"name" : "Hoarding Bug" , "per" : "7.02"},
-					{"name" : "Spore Lizard" , "per" : "3.07"},
-					{"name" : "Bracken" , "per" : "1.32"},
-					{"name" : "Nutcracker" , "per" : "0.88"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					];
-
-				enemy_data_in.mar = [
-					{"name" : "Thumper" , "per" : "23.49"},
-					{"name" : "Bunker Spider" , "per" : "20.32"},
-					{"name" : "Bracken" , "per" : "17.78"},
-					{"name" : "Snare Flea" , "per" : "12.06"},
-					{"name" : "Hoarding Bug" , "per" : "11.43"},
-					{"name" : "Hygrodere" , "per" : "4.76"},
-					{"name" : "Coil-Head" , "per" : "3.17"},
-					{"name" : "Spore Lizard" , "per" : "2.86"},
-					{"name" : "Maneater" , "per" : "2.86"},
-					{"name" : "Nutcracker" , "per" : "0.95"},
-					{"name" : "Jester" , "per" : "0.32"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.ada = [
-					{"name" : "Thumper" , "per" : "16.5"},
-					{"name" : "Bunker Spider" , "per" : "15.27"},
-					{"name" : "Hoarding Bug" , "per" : "14.04"},
-					{"name" : "Maneater" , "per" : "10.59"},
-					{"name" : "Snare Flea" , "per" : "10.34"},
-					{"name" : "Bracken" , "per" : "9.85"},
-					{"name" : "Spore Lizard" , "per" : "8.13"},
-					{"name" : "Hygrodere" , "per" : "4.19"},
-					{"name" : "Coil-Head" , "per" : "2.46"},
-					{"name" : "Butler" , "per" : "2.46"},
-					{"name" : "Nutcracker" , "per" : "1.97"},
-					{"name" : "Jester" , "per" : "1.72"},
-					{"name" : "Masked" , "per" : "1.23"},
-					{"name" : "Barber" , "per" : "0.74"},
-					{"name" : "Ghost Girl" , "per" : "0.49"},
-				];
-
-				enemy_data_in.emb = [
-					{"name" : "Hoarding Bug" , "per" : "27.13"},
-					{"name" : "Hygrodere" , "per" : "13.25"},
-					{"name" : "Barber" , "per" : "11.36"},
-					{"name" : "Spore Lizard" , "per" : "11.04"},
-					{"name" : "Thumper" , "per" : "9.46"},
-					{"name" : "Coil-Head" , "per" : "7.89"},
-					{"name" : "Bunker Spider" , "per" : "7.26"},
-					{"name" : "Nutcracker" , "per" : "6.94"},
-					{"name" : "Snare Flea" , "per" : "4.73"},
-					{"name" : "Bracken" , "per" : "0.95"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.ren = [
-					{"name" : "Nutcracker" , "per" : "24.1"},
-					{"name" : "Jester" , "per" : "14.46"},
-					{"name" : "Bracken" , "per" : "12.29"},
-					{"name" : "Bunker Spider" , "per" : "10.36"},
-					{"name" : "Coil-Head" , "per" : "10.36"},
-					{"name" : "Snare Flea" , "per" : "7.47"},
-					{"name" : "Masked" , "per" : "6.02"},
-					{"name" : "Ghost Girl" , "per" : "4.95"},
-					{"name" : "Butler" , "per" : "4.34"},
-					{"name" : "Barber" , "per" : "2.65"},
-					{"name" : "Spore Lizard" , "per" : "1.69"},
-					{"name" : "Hygrodere" , "per" : "	1.45"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.din = [
-					{"name" : "Butler" , "per" : "27.91"},
-					{"name" : "Barber" , "per" : "13.95"},
-					{"name" : "Hoarding Bug" , "per" : "8.14"},
-					{"name" : "Jester" , "per" : "6.98"},
-					{"name" : "Nutcracker" , "per" : "6.98"},
-					{"name" : "Bracken" , "per" : "5.81"},
-					{"name" : "Coil-Head" , "per" : "5.81"},
-					{"name" : "Bunker Spider" , "per" : "4.65"},
-					{"name" : "Snare Flea" , "per" : "4.65"},
-					{"name" : "Ghost Girl" , "per" : "3.49"},
-					{"name" : "Spore Lizard" , "per" : "3.49"},
-					{"name" : "Thumper" , "per" : "3.49"},
-					{"name" : "Hygrodere" , "per" : "	2.33"},
-					{"name" : "Maneater" , "per" : "2.33"},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.tit = [
-					{"name" : "Jester" , "per" : "12.84"},
-					{"name" : "Nutcracker" , "per" : "12.84"},
-					{"name" : "Bracken" , "per" : "11.21"},
-					{"name" : "Bunker Spider" , "per" : "10.67"},
-					{"name" : "Coil-Head" , "per" : "10.67"},
-					{"name" : "Snare Flea" , "per" : "9.76"},
-					{"name" : "Thumper" , "per" : "9.76"},
-					{"name" : "Hoarding Bug" , "per" : "6.87"},
-					{"name" : "Masked" , "per" : "5.79"},
-					{"name" : "Hygrodere" , "per" : "3.62"},
-					{"name" : "Ghost Girl" , "per" : "3.07"},
-					{"name" : "Spore Lizard" , "per" : "2.89"},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-					{"name" : "　" , "per" : ""},
-				];
-
-				enemy_data_in.art = [
-					{"name" : "Bunker Spider" , "per" : "8.29"},
-					{"name" : "Bracken" , "per" : "8.29"},
-					{"name" : "Nutcracker" , "per" : "8.29"},
-					{"name" : "Hoarding Bug" , "per" : "7.87"},
-					{"name" : "Thumper" , "per" : "7.62"},
-					{"name" : "Jester" , "per" : "7.62"},
-					{"name" : "Butler" , "per" : "7.54"},
-					{"name" : "Spore Lizard" , "per" : "7.46"},
-					{"name" : "Masked" , "per" : "7.37"},
-					{"name" : "Coil-Head" , "per" : "7.13"},
-					{"name" : "Snare Flea" , "per" : "6.38"},
-					{"name" : "Hygrodere" , "per" : "6.05"},
-					{"name" : "Barber" , "per" : "3.73"},
-					{"name" : "Maneater" , "per" : "3.48"},
-					{"name" : "Ghost Girl" , "per" : "2.9"},
-					
-				];
-
-
-				//ページ後から書き込み処理
-				function lethalCal(){
-
-					map = $('#lethal [name=map]').val();
-					$("#map_comment").html(map_data[map].comment);
-					$("#map_img").html('<img src="img/map/'+ map_data[map].img + '" style="width: 100%;">');
-					var enemy_data_out = "";
-					var testnum = 0; // デバッグ用変数
-					for (let i = 0; i < enemy_data_in[map_data[map].nn].length; i++) {
-						testnum = testnum + Number(enemy_data_in[map_data[map].nn][i].per);
-						if (enemy_data_in[map_data[map].nn][i].name != "　"){
-							enemy_data_out = enemy_data_out + '<tr><td><img src="img/ent/'+ enemy_data_in[map_data[map].nn][i].name + '.png" style="height: 20px;"></td><td>'
-								+ enemy_data_in[map_data[map].nn][i].name +'</td><td>'+ enemy_data_in[map_data[map].nn][i].per +'%</td></tr>';
-						} else {
-							enemy_data_out = enemy_data_out + '<tr><td></td><td>　</td><td></td></tr>';
-						}
-					}
-					$("#enemy_data").html(enemy_data_out);
-
-					$("#testnum").html(testnum);
-
-				}
-
-				//経過時間を時刻表記に変換
-				function le_time_hex(time) {
-					le_time_o = Math.floor(time / 60);
-					le_time_m = Math.floor(time % 60);
-					if (le_time_o < 10) { le_time_o = "0"+le_time_o;}
-					if (le_time_m < 10) { le_time_m = "0"+le_time_m;}
-					if (le_time_o >= 24) {
-						return '24:00';
-					} else {
-						return le_time_o + ':' + le_time_m;
-					}
-				}
-
-				function copy(copyCode) {
-					var targetCode = document.getElementById(copyCode); // コピー対象のテキストを選択する
-					targetCode.select();                              // コピーしたい要素を選択状態にする
-					document.execCommand("Copy");                       // 選択しているテキストをクリップボードにコピーする
-					//alert("コピーしました！");                            // 任意でアラートを出す
-				}
-
-				//ページ読み込み時処理
-				//lethalCal(); garlic.jsにてonload
-				$("#lethal").on('click keydown keyup keypress change',function () {
-					lethalCal();
-				})
-
-				//ここからタイマー 適当にサイトから拾ってきた奴
-				const time = document.getElementById('time');
-				const startButton = document.getElementById('start');
-				const resetButton = document.getElementById('reset');
-
-				// 開始時間
-				let startTime;
-				// 停止時間
-				let stopTime = 0;
-				// タイムアウトID
-				let timeoutID;
-
-				// 時間を表示する関数
-				function displayTime() {
-					const currentTime = new Date(Date.now() - startTime + stopTime);
-					const m = String(currentTime.getMinutes()).padStart(2, '0');
-					const s = String(currentTime.getSeconds()).padStart(2, '0');
-					time.textContent = `${m}:${s}`;
-					timeoutID = setTimeout(displayTime, 10);
-					le_time_make = (Number(m)*60+Number(s))*1.4+460;
-					le_time.textContent = (le_time_hex(le_time_make));
-				}
-
-				// スタートボタンがクリックされたら時間を進める
-				startButton.addEventListener('click', () => {
-					startButton.disabled = true;
-					resetButton.disabled = false;
-					startTime = Date.now();
-					displayTime();
-				});
-
-				// リセットボタンがクリックされたら時間を0に戻す
-				resetButton.addEventListener('click', function() {
-					clearTimeout(timeoutID);
-					stopTime += (Date.now() - startTime);
-					startButton.disabled = false;
-					resetButton.disabled = true;
-					time.textContent = '00:00';
-					stopTime = 0;
-				});
-			</script>
-		</div>
-	</main>
-	<footer class="footer py-3">
-	</footer>
+const opening=460, end=1440;
+let clock=read('clock',{minutes:opening,start:null});
+let interval;
+function now() {
+  const elapsed=clock.start===null?0:(Date.now()-clock.start)/1000;
+  return Math.min(end,Math.max(opening,clock.minutes+elapsed*1.4));
+}
+function draw() {
+  const n=Math.floor(now());
+  if(n===end && clock.start!==null) return setClock(end,false);
+  const pad=v=>String(v).padStart(2,'0');
+  const label=pad(Math.floor(n/60))+':'+pad(n%60);
+  if(get('time').textContent!==label) get('time').textContent=label;
+  get('time').classList.toggle('late',n>=18*60);
+}
+function setClock(minutes,run) {
+  minutes=Math.max(opening,Math.min(minutes,end));
+  run=run && minutes<end;
+  clock={minutes,start:run?Date.now():null};
+  save('clock',clock);
+  clearInterval(interval);
+  if(run) interval=setInterval(draw,250);
+  get('toggle').textContent=run?'一時停止':minutes===end?'再開始':minutes===opening?'開始':'再開';
+  draw();
+}
+setClock(now(),clock.start!==null);
+get('toggle').onclick=()=>setClock(now()>=end?opening:now(),clock.start===null);
+get('reset').onclick=()=>setClock(opening,false);
+get('minus').onclick=()=>setClock(now()-10,clock.start!==null);
+get('plus').onclick=()=>setClock(now()+10,clock.start!==null);
+document.addEventListener('visibilitychange',draw);
+</script>
 </body>
 </html>
