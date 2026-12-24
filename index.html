@@ -52,9 +52,13 @@ h2 small,h2 button{font-size:14px;background:transparent;border:0}
 #map{display:block;width:100%;height:clamp(255px,100svh - 355px,545px);object-fit:contain;background:#162531}
 #notes{white-space:pre-line;margin:5px 0;height:2lh;overflow:auto;font-size:14px}
 .hint{margin:7px 0 10px;font-size:14px}
-.weather{padding:8px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 9px;border-block:1px solid var(--line);margin-top:10px}
+#forecast span{display:inline-block;margin-right:5px}
+.weather{padding:8px 0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:8px;
+border-block:1px solid var(--line);margin-top:10px}
+@media(max-width:1000px){#forecast{min-height:2lh}.weather{padding:3px 0;margin-top:5px}}
+@media(max-width:540px){#forecast{min-height:3lh}}
 #enemies{list-style:none;margin:0;padding:0}
-#enemies li{display:grid;align-items:center;grid-template-columns:28px 1fr auto;gap:8px;padding:0 7px;height:clamp(27px,calc((100svh - 150px)/17),45px);font-size:clamp(14px,1.12vw,18px)}
+#enemies li{display:grid;align-items:center;grid-template-columns:28px 1fr auto;gap:8px;padding:0 7px;height:clamp(27px,calc((100svh - 90px)/17),45px);font-size:clamp(14px,1.12vw,18px)}
 #enemies li:nth-child(even){background:var(--soft)}
 #enemies img{display:block;width:26px;height:26px;object-fit:contain}
 #enemies b{text-align:right;font-variant-numeric:tabular-nums}
@@ -101,7 +105,7 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 </div></header>
 <div id="refs" popover><strong>参考リンク</strong><button popovertarget="refs" popovertargetaction="hide" aria-label="閉じる">×</button><nav>
 <a href="https://lethal.miraheze.org/wiki/Moons">Lethal Company Wiki</a>
-<a href="https://www.youtube.com/@canabo1221/videos">かなぼ（YouTube）</a></nav>
+<a href="https://www.youtube.com/@canabo1221/videos">かなぼ（YouTube）</a><a id="source" href="https://lethal.miraheze.org/wiki/Moons">選択中のマップ（天候・出現率）</a></nav>
 <details><summary>画像クレジット</summary>
 <small>Lethal Company Wiki（Cookiecaker ほか）：
 <a href="https://lethal.miraheze.org/wiki/File:March.png">March</a> /
@@ -128,7 +132,7 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 
 </section>
 </div>
-<div class="weather"><b>天候</b><span>Flooded（洪水）</span><span>Eclipsed（日食）</span><span>Stormy（嵐）</span><span>Rainy（大雨）</span><span>Foggy（霧）</span></div>
+<div class="weather"><b>天候候補</b><span id="forecast"></span></div>
 <p class="hint">扉が開くのは07:40 ／ 実時間1秒でゲーム内約1.4分</p>
 <div class="commands" role="group" aria-label="ターミナルコマンド">
 <div><input id="scan" value="scan"><button>コピー</button></div>
@@ -138,8 +142,7 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 </div>
 </div>
 <section>
-<h2>屋内の敵出現率 <small><a id="source" href="https://lethal.miraheze.org/wiki/Moons">v81</a></small></h2>
-<ul id="enemies"></ul>
+<ul id="enemies" aria-label="屋内の敵出現率"></ul>
 <p id="empty" hidden>屋内の敵は出現しません</p>
 
 </section>
@@ -181,7 +184,22 @@ get('theme').onclick=()=>{
 };
 
 const enemyImages={'Backwater Gunkfish':'gunkfish.webp','Cadaver Growth':'cadaver.webp'};
+const weatherNames={Rainy:'大雨',Stormy:'嵐',Foggy:'霧',Flooded:'洪水',Eclipsed:'日食'};
+const allWeather=Object.keys(weatherNames);
+const weatherByMoon={
+  com:[], exp:allWeather, ass:allWeather, off:allWeather, ada:allWeather, art:allWeather,
+  vow:['Stormy','Foggy','Flooded','Eclipsed'],
+  mar:['Stormy','Foggy','Eclipsed'], tit:['Stormy','Foggy','Eclipsed'],
+  emb:['Foggy','Eclipsed'], ren:['Stormy','Eclipsed'], din:['Rainy','Flooded','Eclipsed']
+};
 function selectMoon(m) {
+  const possible=weatherByMoon[m.nn];
+  get('forecast').replaceChildren(...possible.map(key=>{
+    const span=document.createElement('span');
+    span.textContent=key+'（'+weatherNames[key]+'）';
+    return span;
+  }));
+  if(!possible.length) get('forecast').textContent='なし';
   save('moon',m.nn);
   get('maps').value=m.nn;
   get('source').href='https://lethal.miraheze.org/wiki/'+(m.nn==='com'?'Moons':m.name);
