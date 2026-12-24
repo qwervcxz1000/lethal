@@ -11,10 +11,11 @@
 *{box-sizing:border-box}
 :root{--bg:#edf5f6;--grid:#dae9ed;--ink:#203e54;--line:#92b1bf;--paper:#fff;--soft:#e2f0f6;--bar:#197d85;--nav:#dcecf4;--accent:#ffce70;--head:#254e68;color-scheme:light}
 :root.dark{--bg:#0e1c26;--grid:#182a37;--ink:#e1eef2;--line:#48687a;--paper:#162a38;--soft:#1d3647;--bar:#60d7ca;--nav:#162e40;--head:#244862;color-scheme:dark}
+html{scrollbar-gutter:stable}
 body{margin:0;color:var(--ink);font:15px/1.45 Arial,"Meiryo",sans-serif;background:var(--bg);}
 header{background:var(--nav);border-bottom:3px double var(--line)}
 .wrap{width:min(1140px,97%);margin:auto}
-header .wrap,h2,.row,footer{display:flex;align-items:center;gap:9px}
+header .wrap,h2,.row{display:flex;align-items:center;gap:9px}
 header .wrap{padding:7px 0}
 h1,h2{margin:0;font-size:18px}
 header img{border-radius:50%;border:1px solid var(--head)}
@@ -34,22 +35,22 @@ button:active{transform:translateY(1px)}
 .clock button{padding:6px 2px}
 #reset{grid-row:2;grid-column:2}
 #time{grid-column:1/-1;text-align:center;padding:12px 0}
-.commands{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.commands{grid-template-columns:repeat(4,minmax(0,184px));gap:8px}
 #toggle{background:var(--head);color:white;min-width:76px}
 #time{font:bold 36px/1 monospace;letter-spacing:-2px;margin-right:8px}
 #time.late{color:#c55921}
 .dark #time.late{color:var(--accent)}
 .commands div{display:flex;min-width:0}
-.commands input{width:0;flex:1;height:36px;box-sizing:border-box;border-radius:3px 0 0 3px;font:15px monospace;padding:6px}
-.commands button{width:60px;height:36px;white-space:nowrap;box-sizing:border-box;border-radius:0 3px 3px 0;border-left:none;background:var(--soft);font-size:13px;padding:5px 7px;flex:none}
+.commands input{width:0;flex:1;height:36px;box-sizing:border-box;border-radius:3px 0 0 3px;font:14px monospace;padding:6px}
+.commands button{width:50px;height:36px;white-space:nowrap;box-sizing:border-box;border-radius:0 3px 3px 0;border-left:none;background:var(--soft);font-size:13px;padding:5px 3px;flex:none}
 .commands button.done{background:var(--head);color:white}
-small,footer{font-size:13px}
+small{font-size:13px}
 h2{font-size:16px;height:40px;border-bottom:1px solid var(--line)}
 #maps{padding:3px 6px;font-weight:bold;max-width:70%}
 h2 small,h2 button{font-size:14px;background:transparent;border:0}
 
 #map{display:block;width:100%;height:clamp(235px,40svh,340px);object-fit:contain;background:#162531}
-#notes{white-space:pre-line;margin:5px 0;min-height:3em;font-size:14px}
+#notes{white-space:pre-line;margin:5px 0;height:2lh;overflow:auto;font-size:14px}
 .hint{margin:7px 0 10px;font-size:14px}
 .weather{padding:8px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 9px;border-block:1px solid var(--line);margin-top:10px}
 #enemies{list-style:none;margin:0;padding:0}
@@ -59,11 +60,18 @@ h2 small,h2 button{font-size:14px;background:transparent;border:0}
 #enemies b{text-align:right;font-variant-numeric:tabular-nums}
 #empty{padding:16px;text-align:center}
 details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
-footer{flex-wrap:wrap;padding:12px 0}
+#refs{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:min(330px,80vw);padding:16px}
+#refs::backdrop{background:#071b3038}
+#refs button{float:right;padding:0 8px;font-size:20px}
+#refs nav{display:grid;gap:8px;margin:12px 0}
+#refs details{margin:0;border-top:1px solid var(--line);padding-top:8px}
+#links{background:none;border-color:transparent;font-size:13px;text-decoration:underline}
+@media(max-width:1050px){#notes{height:3lh}}
+@media(max-width:1130px){.commands{grid-template-columns:repeat(2,minmax(0,184px))}}
 #feedback{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 
 @media(max-width:900px){
- .board{grid-template-columns:1fr}
+ .board{grid-template-columns:minmax(0,1fr)}
  #enemies li{height:35px}
  header .wrap{flex-wrap:wrap}
 }
@@ -74,21 +82,34 @@ footer{flex-wrap:wrap;padding:12px 0}
  #reset{grid-area:auto}
  #time{font-size:32px;padding:0}
  #map{height:58vw}
- .commands{grid-template-columns:1fr}
+ .commands{grid-template-columns:repeat(2,minmax(0,184px))}
  h1{font-size:15px}header img{width:24px;height:24px}
  header a{order:3;width:100%;font-size:13px}
- #theme{margin-left:auto;font-size:13px}
+ #links{margin-left:auto}#theme{font-size:13px}
  .commands input{font-size:16px;letter-spacing:-.6px}
  .commands button{padding:6px 3px}
 }
+@media(max-width:395px){.commands{grid-template-columns:1fr;max-width:260px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <img src="/weld-logo.ico" width="32" height="32" alt="">
 <h1>リーサルカンパニー子会社</h1>
-<a href="/">Weld Laboへ戻る</a><button id="theme">ダーク表示</button>
+<a href="/">Weld Laboへ戻る</a><button popovertarget="refs" id="links">参考</button><button id="theme">ダーク表示</button>
 </div></header>
+<div id="refs" popover><strong>参考リンク</strong><button popovertarget="refs" popovertargetaction="hide" aria-label="閉じる">×</button><nav>
+<a href="https://lethal.miraheze.org/wiki/Moons">Lethal Company Wiki</a>
+<a href="https://www.youtube.com/@canabo1221/videos">かなぼ（YouTube）</a></nav>
+<details><summary>画像クレジット</summary>
+<small>Lethal Company Wiki（Cookiecaker ほか）：
+<a href="https://lethal.miraheze.org/wiki/File:March.png">March</a> /
+<a href="https://lethal.miraheze.org/wiki/File:MapOfDine.png">Dine</a> /
+<a href="https://lethal.miraheze.org/wiki/File:Gunkfish_Render.png">Backwater Gunkfish</a> /
+<a href="https://lethal.miraheze.org/wiki/File:Cadaver_Render.png">Cadaver Growth</a>
+（WebP変換・
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>・© Zeekerss）</small>
+</details></div>
 <main class="wrap">
 <div class="board">
 <div>
@@ -119,18 +140,7 @@ footer{flex-wrap:wrap;padding:12px 0}
 <h2>屋内の敵出現率 <small><a id="source" href="https://lethal.miraheze.org/wiki/Moons">v81</a></small></h2>
 <ul id="enemies"></ul>
 <p id="empty" hidden>屋内の敵は出現しません</p>
-<footer>参考
-<a href="https://lethal.miraheze.org/wiki/Moons">Lethal Company Wiki</a>
-<a href="https://www.youtube.com/@canabo1221/videos">かなぼ（YouTube）</a></footer>
-<details><summary>画像クレジット</summary>
-<small>Lethal Company Wiki（Cookiecaker ほか）：
-<a href="https://lethal.miraheze.org/wiki/File:March.png">March</a> /
-<a href="https://lethal.miraheze.org/wiki/File:MapOfDine.png">Dine</a> /
-<a href="https://lethal.miraheze.org/wiki/File:Gunkfish_Render.png">Backwater Gunkfish</a> /
-<a href="https://lethal.miraheze.org/wiki/File:Cadaver_Render.png">Cadaver Growth</a>
-（WebP変換・
-<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>・© Zeekerss）</small>
-</details>
+
 </section>
 </div>
 </main>
