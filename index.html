@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>リーサルカンパニー子会社｜Lethal Company マップ・屋内の敵出現率・タイマー</title>
-<meta name="description" content="Lethal Companyのプレイ中に使える早見表。12の行き先の地図や注意点、屋内の敵出現率を確認できます。ゲーム内時刻のタイマーとターミナルコマンドのコピー機能付き。掲載データはv64時点。">
+<meta name="description" content="Lethal Companyのプレイ中に使える早見表。12の行き先の地図や注意点、屋内の敵出現率を確認できます。ゲーム内時刻のタイマーとターミナルコマンドのコピー機能付き。屋内の出現率はv81時点。">
 <link rel="canonical" href="https://tools.ranger0.com/lethal/">
 <link rel="icon" href="./favicon.ico">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#edf5f6;--grid:#dae9ed;--ink:#203e54;--line:#92b1bf;--paper:#fff;--soft:#e2f0f6;--bar:#197d85;--nav:#dcecf4;--accent:#ffce70;--head:#254e68;color-scheme:light}
 :root.dark{--bg:#0e1c26;--grid:#182a37;--ink:#e1eef2;--line:#48687a;--paper:#162a38;--soft:#1d3647;--bar:#60d7ca;--nav:#162e40;--head:#244862;color-scheme:dark}
-body{margin:0;color:var(--ink);font:15px/1.45 Arial,"Meiryo",sans-serif;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+body{margin:0;color:var(--ink);font:15px/1.45 Arial,"Meiryo",sans-serif;background:var(--bg);}
 header{background:var(--nav);border-bottom:3px double var(--line)}
 .wrap{width:min(1540px,97%);margin:auto}
 header .wrap,h2,.row,footer{display:flex;align-items:center;gap:9px}
@@ -22,41 +22,35 @@ a{color:inherit;text-underline-offset:3px}
 header a{margin-left:auto}
 button,select,input{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px;min-width:0;padding:6px 10px}
 button,select{cursor:pointer;font-weight:bold}
-button{box-shadow:0 2px var(--line)}
+button{box-shadow:none}
 button:hover,button:focus-visible{border-color:var(--bar);background:var(--soft)}
 :focus-visible{outline:3px solid #db8011;outline-offset:2px}
 button:active{transform:translateY(1px)}
-.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 0 #103e531c;border-radius:6px;min-width:0}
-.tools,.board{display:grid;gap:12px;margin-top:12px}
-.tools{grid-template-columns:auto 1fr}
-.clock{padding:8px 14px;background:#15364a;color:white;gap:7px}
-.clock button{background:#274e64;border-color:#608096;box-shadow:none;color:white}
-.clock button:hover{background:#416580}
-#toggle{background:var(--accent);color:#192e40;min-width:76px}
-#time{font:bold 42px/1 monospace;letter-spacing:-2px;margin-right:6px;color:#a0f6e6}
-#time.late{color:var(--accent)}
-.commands{padding:8px 12px;gap:8px}
-.commands button{flex:1;font:600 15px monospace;white-space:nowrap;min-height:37px}
-.commands button:after{content:'⧉';margin-left:8px;color:var(--bar)}
+.tools,.board{display:grid;gap:14px;margin-top:12px}
+.tools{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.clock{gap:5px}
+#toggle{background:var(--head);color:white;min-width:76px}
+#time{font:bold 36px/1 monospace;letter-spacing:-2px;margin-right:8px}
+#time.late{color:#c55921}
+.dark #time.late{color:var(--accent)}
+.commands{display:grid;grid-template-columns:0.72fr 1.15fr 1fr 1.15fr;gap:8px}
+.commands div{display:flex;min-width:0}
+.commands input{width:100%;border-radius:3px 0 0 3px;font:15px monospace;padding:6px}
+.commands button{width:56px;border-radius:0 3px 3px 0;border-left:none;background:var(--soft);font-size:13px;padding:5px 7px;flex:none}
+.commands button.done{background:var(--head);color:white}
 small,footer{font-size:13px}
-#maps{display:flex;gap:5px;margin-top:12px}
-#maps button{flex:auto;padding:7px 5px;border-top:3px solid var(--group);font-size:14px}
-#maps button[aria-pressed=true]{background:var(--head);color:white;border-top-color:var(--accent);box-shadow:0 2px var(--accent)}
-.board{grid-template-columns: minmax(0,1.85fr) minmax(335px,1fr);align-items:start}
-h2{background:var(--head);border-radius:5px 5px 0 0;color:white;padding:0 12px;height:40px;font-size:16px}
-h2 small,h2 button{margin-left:auto;font-weight:normal}
-h2 button{color:white;background:transparent;box-shadow:none;padding:3px 9px;font-size:14px}
-h2 button:hover,h2 button:focus-visible{background:#15364a}
-#map{display:block;width:100%;height:clamp(260px,min(35vw,calc(100svh - 345px)),570px);background:#122839;object-fit:contain;cursor:zoom-in}
-#notes{white-space:pre-line;margin:0;padding:8px 12px;border-left:5px solid var(--accent)}
-.weather{padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 13px;background:var(--soft);border-top:1px solid var(--line)}
+.board{grid-template-columns:minmax(0,2fr) minmax(282px,1fr);align-items:start}
+h2{font-size:16px;height:40px;border-bottom:1px solid var(--line)}
+#maps{padding:3px 6px;font-weight:bold;max-width:70%}
+h2 small,h2 button{font-size:14px;background:transparent;border:0}
+#map{display:block;width:100%;height:clamp(240px,min(36vw,calc(100svh - 295px)),610px);background:#162531;object-fit:contain;cursor:zoom-in}
+#notes{white-space:pre-line;margin:6px 0}
+.weather{padding:8px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:5px 16px;border-block:1px solid var(--line);margin-top:10px}
 #enemies{list-style:none;margin:0;padding:0}
-#enemies li{display:grid;align-items:center;grid-template-columns:auto 1.25fr 1fr 64px;gap:8px;padding:0 10px;height:clamp(29px,calc((100svh - 246px)/15),49px);font-size:clamp(14px,1.15vw,17px)}
+#enemies li{display:grid;align-items:center;grid-template-columns:28px 1fr auto;gap:8px;padding:0 7px;height:clamp(27px,calc((100svh - 193px)/17),45px);font-size:clamp(14px,1.12vw,18px)}
 #enemies li:nth-child(even){background:var(--soft)}
-#enemies img{width:clamp(25px,3.5vh,40px);height:clamp(25px,3.5vh,40px);object-fit:contain}
+#enemies img{display:block;width:26px;height:26px;object-fit:contain}
 #enemies b{text-align:right;font-variant-numeric:tabular-nums}
-.track{height:8px;background:var(--line);border-radius:2px}
-.track i{display:block;height:100%;background:var(--bar);border-radius:2px}
 #empty{padding:16px;text-align:center}
 footer{flex-wrap:wrap;padding:12px 0}
 footer a:first-of-type{margin-left:auto}
@@ -68,35 +62,28 @@ dialog button:hover{background:#416580}
 #viewer{overflow:auto;height:calc(96dvh - 60px)}
 #large{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 #viewer.zoom img{width:max(155%,1200px);height:auto;cursor:zoom-out}
-#feedback{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#15364a;color:white;border-radius:5px;pointer-events:none}
-#feedback:not(:empty){padding:9px 18px}
-@media(max-width:1120px){
- .commands{display:grid;grid-template-columns:1fr 1fr}.commands small{display:none}
- #maps{display:grid;grid-template-columns:repeat(6,1fr)}
- #enemies li{height:clamp(29px,calc((100svh - 320px)/15),48px)}
+#feedback{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1240px){
+ .tools{grid-template-columns:1fr;gap:8px}
+ #enemies li{height:clamp(26px,calc((100svh - 225px)/17),43px)}
 }
-@media(max-width:850px){
- .tools,.board{grid-template-columns:1fr}
- .clock{justify-content:center}
- .commands{grid-template-columns:repeat(4,1fr)}
- #maps{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){
+ .board{grid-template-columns:1fr}
+ .commands{grid-template-columns:1fr 1fr}
  #map{height:auto;aspect-ratio:16/9}
- #enemies li{height:40px}
+ #enemies li{height:35px}
  header .wrap{flex-wrap:wrap}
 }
-@media(max-width:620px){
- .wrap{width:96%}h1{font-size:15px}header img{width:25px;height:25px}
+@media(max-width:580px){
+ h1{font-size:15px}header img{width:24px;height:24px}
  header a{order:3;width:100%;font-size:13px}
  #theme{margin-left:auto;font-size:13px}
- .commands{grid-template-columns:1fr 1fr;padding:7px}
- #maps{grid-template-columns:repeat(3,1fr)}
- #maps button{font-size:12px;padding:8px 0}
- .clock{display:grid;grid-template-columns:repeat(4,1fr);padding:7px}
- #time{grid-column:1/-1;text-align:center;font-size:36px}
+ .clock{display:grid;grid-template-columns:repeat(4,1fr)}
+ #time{grid-column:1/-1;font-size:32px}
  .clock button{font-size:13px;padding:8px 0}#toggle{min-width:0}
+ .commands input{font-size:16px;letter-spacing:-.6px}
+ .commands button{padding:6px 3px}
  footer a:first-of-type{margin:0}
- #enemies li{grid-template-columns:28px 120px 1fr 52px;gap:5px}
- #enemies img{width:27px;height:27px}
 }
 </style>
 </head>
@@ -108,31 +95,33 @@ dialog button:hover{background:#416580}
 </div></header>
 <main class="wrap">
 <div class="tools">
-<div class="panel row clock" role="group" aria-label="ゲーム内時刻">
+<div class="row clock" role="group" aria-label="ゲーム内時刻">
 <span id="time">07:40</span>
 <button id="toggle">開始</button><button id="minus">−10分</button><button id="plus">＋10分</button><button id="reset">リセット</button>
 </div>
-<div class="panel row commands" role="group" aria-label="ターミナルコマンドをコピー">
-<small>コマンド<br>コピー</small>
-<button>scan</button><button>transmit</button><button>view monitor</button><button>flash</button>
+<div class="commands" role="group" aria-label="ターミナルコマンド">
+<div><input id="scan" value="scan"><button>コピー</button></div>
+<div><input id="transmit" value="transmit"><button>コピー</button></div>
+<div><input id="view" value="view monitor"><button>コピー</button></div>
+<div><input id="flash" value="flash "><button>コピー</button></div>
 </div>
 </div>
-<div id="maps" role="group" aria-label="行き先"></div>
 <div class="board">
-<section class="panel">
-<h2><span id="moon"></span><button id="expand">地図を拡大 ↗</button></h2>
+<section>
+<h2><select id="maps" aria-label="行き先"></select><button id="expand">地図を拡大 ↗</button></h2>
 <img id="map" alt="">
 <p id="notes"></p>
-<div class="weather"><b>天候</b><span>Flooded（洪水）</span><span>Eclipsed（日食）</span><span>Stormy（嵐）</span><span>Rainy（大雨）</span><span>Foggy（霧）</span></div>
+
 </section>
-<section class="panel">
-<h2>屋内の敵出現率 <small>v64 時点</small></h2>
+<section>
+<h2>屋内の敵出現率 <small><a id="source" href="https://lethal.miraheze.org/wiki/Moons">v81</a></small></h2>
 <ul id="enemies"></ul>
 <p id="empty" hidden>屋内の敵は出現しません</p>
 </section>
 </div>
+<div class="weather"><b>天候用語（英 → 日）</b><span>Flooded（洪水）</span><span>Eclipsed（日食）</span><span>Stormy（嵐）</span><span>Rainy（大雨）</span><span>Foggy（霧）</span></div>
 <footer>扉が開く時刻は07:40 ／ 実時間1秒でゲーム内1.4分（目安）
-<a href="https://lethal-company.fandom.com/wiki/Lethal_Company_Wiki">Lethal Company Wiki</a>
+<a href="https://lethal.miraheze.org/wiki/Moons">出現率の出典：Lethal Company Wiki</a>
 <a href="https://www.youtube.com/@canabo1221/videos">かなぼ - YouTube</a></footer>
 </main>
 <dialog aria-label="拡大地図">
@@ -142,18 +131,18 @@ dialog button:hover{background:#416580}
 <div role="status" id="feedback"></div>
 <script>
 const moons = [
-{"name": "71-Gordion", "nn": "com", "col": "FFEFCA", "img": "Gordionmap.png", "comment": "敵無し 売り場の近くは騒ぐとたまに勝手に開く", "rows": {}},
-{"name": "Experimentation", "nn": "exp", "col": "DAFFD4", "img": "Experimentationmap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Bunker Spider": "25.55", "Snare Flea": "22.47", "Hygrodere": "13.66", "Hoarding Bug": "12.33", "Spore Lizard": "12.33", "Thumper": "7.05", "Bracken": "5.73", "Ghost Girl": "0.44", "Nutcracker": "0.44"}},
-{"name": "Assurance", "nn": "ass", "col": "DAFFD4", "img": "Assurancemap.png", "comment": "Forest Keeperは稀", "rows": {"Snare Flea": "25.91", "Hoarding Bug": "21.73", "Bunker Spider": "19.22", "Maneater": "9.47", "Hygrodere": "7.8", "Thumper": "6.69", "Bracken": "3.9", "Spore Lizard": "3.9", "Barber": "0.84", "Ghost Girl": "0.28", "Nutcracker": "0.28"}},
-{"name": "Vow", "nn": "vow", "col": "DAFFD4", "img": "Vowmap.png", "comment": "Forest Keeper高確率\n屋内はBracken率がやや高い", "rows": {"Bracken": "22.22", "Hoarding Bug": "17.5", "Snare Flea": "13.33", "Maneater": "14.72", "Bunker Spider": "11.11", "Hygrodere": "7.78", "Spore Lizard": "5.28", "Barber": "4.38", "Thumper": "2.5", "Coil-Head": "1.67"}},
-{"name": "Offense", "nn": "off", "col": "BBF3FF", "img": "Offensemap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Thumper": "24.12", "Bunker Spider": "19.3", "Hygrodere": "14.04", "Snare Flea": "11.84", "Coil-Head": "10.96", "Maneater": "7.46", "Hoarding Bug": "7.02", "Spore Lizard": "3.07", "Bracken": "1.32", "Nutcracker": "0.88"}},
-{"name": "March", "nn": "mar", "col": "BBF3FF", "img": "Marchmap.png", "comment": "FIRE：左下坂道 右下壁 右上山\nForest Keeper率そこそこ\n屋内はBracken率がやや高い", "rows": {"Thumper": "23.49", "Bunker Spider": "20.32", "Bracken": "17.78", "Snare Flea": "12.06", "Hoarding Bug": "11.43", "Hygrodere": "4.76", "Coil-Head": "3.17", "Spore Lizard": "2.86", "Maneater": "2.86", "Nutcracker": "0.95", "Jester": "0.32"}},
-{"name": "Adamance", "nn": "ada", "col": "BBF3FF", "img": "Adamance_moon.png", "comment": "外はBaboon Hawk塗れ\nForest Keeperもそこそこ Old Birdは稀", "rows": {"Thumper": "16.5", "Bunker Spider": "15.27", "Hoarding Bug": "14.04", "Maneater": "10.59", "Snare Flea": "10.34", "Bracken": "9.85", "Spore Lizard": "8.13", "Hygrodere": "4.19", "Coil-Head": "2.46", "Butler": "2.46", "Nutcracker": "1.97", "Jester": "1.72", "Masked": "1.23", "Barber": "0.74", "Ghost Girl": "0.49"}},
-{"name": "Embrion", "nn": "emb", "col": "FFD1FC", "img": "Embrion_Map.png", "comment": "Forest Keeper稀 Old Bird超高確率", "rows": {"Hoarding Bug": "27.13", "Hygrodere": "13.25", "Barber": "11.36", "Spore Lizard": "11.04", "Thumper": "9.46", "Coil-Head": "7.89", "Bunker Spider": "7.26", "Nutcracker": "6.94", "Snare Flea": "4.73", "Bracken": "0.95"}},
-{"name": "Rend", "nn": "ren", "col": "FFD1FC", "img": "Rend_Map_Log_Update_2024011.png", "comment": "Forest Keeperそこそこ", "rows": {"Nutcracker": "24.1", "Jester": "14.46", "Bracken": "12.29", "Bunker Spider": "10.36", "Coil-Head": "10.36", "Snare Flea": "7.47", "Masked": "6.02", "Ghost Girl": "4.95", "Butler": "4.34", "Barber": "2.65", "Spore Lizard": "1.69", "Hygrodere": "\t1.45"}},
-{"name": "Dine", "nn": "din", "col": "FFD1FC", "img": "Dine_map.png", "comment": "Forest Keeper率高め Old Bird稀\n屋内は執事大量", "rows": {"Butler": "27.91", "Barber": "13.95", "Hoarding Bug": "8.14", "Jester": "6.98", "Nutcracker": "6.98", "Bracken": "5.81", "Coil-Head": "5.81", "Bunker Spider": "4.65", "Snare Flea": "4.65", "Ghost Girl": "3.49", "Spore Lizard": "3.49", "Thumper": "3.49", "Hygrodere": "\t2.33", "Maneater": "2.33"}},
-{"name": "Titan", "nn": "tit", "col": "FFD1FC", "img": "Titan_Map_Log_Update_20240110.png", "comment": "Forest Keeper率そこそこ Old Bird稀", "rows": {"Jester": "12.84", "Nutcracker": "12.84", "Bracken": "11.21", "Bunker Spider": "10.67", "Coil-Head": "10.67", "Snare Flea": "9.76", "Thumper": "9.76", "Hoarding Bug": "6.87", "Masked": "5.79", "Hygrodere": "3.62", "Ghost Girl": "3.07", "Spore Lizard": "2.89"}},
-{"name": "Artifice", "nn": "art", "col": "FFD1FC", "img": "Artifice_Moon.png", "comment": "Forest Keeperそこそこ Old Bird率高め", "rows": {"Bunker Spider": "8.29", "Bracken": "8.29", "Nutcracker": "8.29", "Hoarding Bug": "7.87", "Thumper": "7.62", "Jester": "7.62", "Butler": "7.54", "Spore Lizard": "7.46", "Masked": "7.37", "Coil-Head": "7.13", "Snare Flea": "6.38", "Hygrodere": "6.05", "Barber": "3.73", "Maneater": "3.48", "Ghost Girl": "2.9"}}
+{"name": "71-Gordion", "nn": "com", "img": "Gordionmap.png", "comment": "敵無し 売り場の近くは騒ぐとたまに勝手に開く", "rows": {}},
+{"name": "Experimentation", "nn": "exp", "img": "Experimentationmap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Bunker Spider": "25.33", "Snare Flea": "22.27", "Hygrodere": "13.54", "Spore Lizard": "12.23", "Hoarding Bug": "12.23", "Thumper": "6.99", "Bracken": "5.68", "Backwater Gunkfish": "0.87", "Ghost Girl": "0.44", "Nutcracker": "0.44"}},
+{"name": "Assurance", "nn": "ass", "img": "Assurancemap.png", "comment": "Forest Keeperは稀", "rows": {"Snare Flea": "26.57", "Hoarding Bug": "22.29", "Bunker Spider": "19.71", "Hygrodere": "8.00", "Thumper": "6.86", "Maneater": "4.29", "Spore Lizard": "4.00", "Bracken": "4.00", "Backwater Gunkfish": "2.86", "Barber": "0.86", "Ghost Girl": "0.29", "Nutcracker": "0.29"}},
+{"name": "Vow", "nn": "vow", "img": "Vowmap.png", "comment": "Forest Keeper高確率\n屋内はBracken率がやや高い", "rows": {"Bracken": "21.11", "Hoarding Bug": "16.62", "Maneater": "13.98", "Snare Flea": "12.66", "Bunker Spider": "10.55", "Hygrodere": "7.39", "Spore Lizard": "5.01", "Backwater Gunkfish": "5.01", "Barber": "3.69", "Thumper": "2.37", "Coil-Head": "1.58"}},
+{"name": "Offense", "nn": "off", "img": "Offensemap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Thumper": "22.22", "Bunker Spider": "18.93", "Hygrodere": "14.40", "Snare Flea": "12.35", "Coil-Head": "11.11", "Hoarding Bug": "6.58", "Backwater Gunkfish": "6.58", "Maneater": "2.88", "Spore Lizard": "2.88", "Bracken": "1.23", "Nutcracker": "0.82"}},
+{"name": "March", "nn": "mar", "img": "Marchmap.png", "comment": "旧地図（v80で地形変更）。現在のルートとは異なります。", "rows": {"Thumper": "18.18", "Backwater Gunkfish": "17.91", "Bunker Spider": "17.63", "Bracken": "12.95", "Snare Flea": "10.47", "Hoarding Bug": "9.92", "Hygrodere": "4.13", "Coil-Head": "2.75", "Spore Lizard": "2.48", "Maneater": "2.48", "Nutcracker": "0.83", "Jester": "0.28"}},
+{"name": "Adamance", "nn": "ada", "img": "Adamance_moon.png", "comment": "Cadaver Growth は開始時に確定出現。通常枠はWikiの掲載値（合計62.33%）。", "rows": {"Bunker Spider": "11.49", "Hoarding Bug": "7.72", "Snare Flea": "7.72", "Hygrodere": "6.78", "Bracken": "6.21", "Spore Lizard": "6.21", "Thumper": "5.08", "Coil-Head": "3.20", "Backwater Gunkfish": "3.20", "Barber": "2.64", "Maneater": "0.94", "Masked": "0.38", "Nutcracker": "0.38", "Jester": "0.19", "Ghost Girl": "0.19"}},
+{"name": "Embrion", "nn": "emb", "img": "Embrion_Map.png", "comment": "Forest Keeper稀 Old Bird超高確率", "rows": {"Hoarding Bug": "27.13", "Hygrodere": "13.25", "Barber": "11.36", "Spore Lizard": "11.04", "Thumper": "9.46", "Coil-Head": "7.89", "Bunker Spider": "7.26", "Nutcracker": "6.94", "Snare Flea": "4.73", "Bracken": "0.95"}},
+{"name": "Rend", "nn": "ren", "img": "Rend_Map_Log_Update_2024011.png", "comment": "Forest Keeperそこそこ", "rows": {"Nutcracker": "23.42", "Jester": "14.05", "Bracken": "11.94", "Bunker Spider": "10.07", "Coil-Head": "10.07", "Snare Flea": "7.26", "Masked": "5.85", "Ghost Girl": "4.68", "Butler": "3.75", "Barber": "2.58", "Backwater Gunkfish": "1.87", "Spore Lizard": "1.64", "Hygrodere": "1.41", "Cadaver Growth": "1.41"}},
+{"name": "Dine", "nn": "din", "img": "Dine_map.png", "comment": "Forest Keeper率高め Old Bird稀", "rows": {"Butler": "16.35", "Cadaver Growth": "11.54", "Barber": "10.58", "Bracken": "8.65", "Hoarding Bug": "6.73", "Snare Flea": "6.73", "Hygrodere": "6.73", "Jester": "5.77", "Nutcracker": "5.77", "Coil-Head": "4.81", "Bunker Spider": "3.85", "Thumper": "2.88", "Spore Lizard": "2.88", "Ghost Girl": "2.88", "Backwater Gunkfish": "1.92", "Maneater": "1.92"}},
+{"name": "Titan", "nn": "tit", "img": "Titan_Map_Log_Update_20240110.png", "comment": "Forest Keeper率そこそこ Old Bird稀", "rows": {"Nutcracker": "11.64", "Jester": "11.64", "Bracken": "10.16", "Bunker Spider": "9.67", "Coil-Head": "9.67", "Backwater Gunkfish": "9.34", "Thumper": "8.85", "Snare Flea": "8.85", "Hoarding Bug": "6.23", "Masked": "5.25", "Hygrodere": "3.28", "Ghost Girl": "2.79", "Spore Lizard": "2.62"}},
+{"name": "Artifice", "nn": "art", "img": "Artifice_Moon.png", "comment": "Forest Keeperそこそこ Old Bird率高め", "rows": {"Bracken": "7.94", "Bunker Spider": "7.94", "Nutcracker": "7.94", "Hoarding Bug": "7.54", "Jester": "7.30", "Thumper": "7.30", "Butler": "7.22", "Spore Lizard": "7.14", "Masked": "7.06", "Coil-Head": "6.83", "Snare Flea": "6.11", "Hygrodere": "5.79", "Backwater Gunkfish": "3.89", "Barber": "3.41", "Ghost Girl": "2.78", "Cadaver Growth": "2.70", "Maneater": "1.11"}}
 ];
 const get = id => document.getElementById(id);
 function read(key, fallback) {
@@ -176,8 +165,9 @@ get('theme').onclick=()=>{
 
 function selectMoon(m) {
   save('moon',m.nn);
-  for (const b of get('maps').children) b.setAttribute('aria-pressed',b.textContent===m.name);
-  get('moon').textContent=m.name;
+  get('maps').value=m.nn;
+  get('source').href='https://lethal.miraheze.org/wiki/'+(m.nn==='com'?'Moons':m.name);
+  get('expand').textContent=m.nn==='mar'?'旧地図を拡大':'地図を拡大';
   get('map').src='img/map/'+m.img;
   get('map').alt=m.name+' の地図';
   get('notes').textContent=m.comment;
@@ -185,28 +175,21 @@ function selectMoon(m) {
   get('empty').hidden=rows.length!==0;
   get('enemies').replaceChildren(...rows.map(([name,rate])=>{
     const li=document.createElement('li');
-    const icon=new Image();
-    icon.src='img/ent/'+name+'.png';
-    icon.alt='';
-    const bar=document.createElement('span');
-    bar.className='track';
-    const fill=document.createElement('i');
-    // Same scale on every moon, 30% spans the track.
-    fill.style.width=Math.min(100,Number(rate)*100/30)+'%';
-    bar.append(fill);
+    const icon=document.createElement('span');
+    if (!['Backwater Gunkfish','Cadaver Growth'].includes(name)) {
+      const img=new Image();
+      img.alt='';
+      img.src='img/ent/'+name+'.png';
+      icon.append(img);
+    }
     const value=document.createElement('b');
     value.textContent=rate+'%';
-    li.append(icon,name,bar,value);
+    li.append(icon,name,value);
     return li;
   }));
 }
-for (const m of moons) {
-  const button=document.createElement('button');
-  button.textContent=m.name;
-  button.style.setProperty('--group','#'+m.col);
-  button.onclick=()=>selectMoon(m);
-  get('maps').append(button);
-}
+for (const m of moons) get('maps').add(new Option(m.name,m.nn));
+get('maps').onchange=e=>selectMoon(moons[e.target.selectedIndex]);
 const last=read('moon','exp');
 selectMoon(moons.find(m=>m.nn===last)||moons[1]);
 
@@ -224,17 +207,40 @@ get('map').onclick=get('expand').onclick=()=>{
 get('large').onclick=get('zoom').onclick=()=>zoom(!get('viewer').classList.contains('zoom'));
 get('close').onclick=()=>dialog.close();
 
-let feedback;
 for (const button of document.querySelectorAll('.commands button')) {
-  const cmd=button.textContent;
-  button.setAttribute('aria-label',cmd+' をコピー');
+  const input=button.previousElementSibling;
+  const label=input.defaultValue.trim();
+  input.setAttribute('aria-label',label+' のコマンド');
+  input.spellcheck=false;
+  input.autocomplete='off';
+  input.setAttribute('autocapitalize','none');
+  button.setAttribute('aria-label',label+' 欄をコピー');
+  let timer;
+  function clear() {
+    button.classList.remove('done');
+    button.textContent='コピー';
+    get('feedback').textContent='';
+  }
+  input.oninput=clear;
+  input.onkeydown=e=>{
+    if(e.key==='Enter' && !e.isComposing) button.click();
+  };
   button.onclick=async()=>{
-    const text=cmd==='flash'?'flash ':cmd;
+    const text=input.value;
+    if(!text.trim()) return input.focus();
     try { await navigator.clipboard.writeText(text); }
-    catch { window.prompt('コマンドをコピーしてください',text); return; }
-    clearTimeout(feedback);
-    get('feedback').textContent=cmd+' をコピーしました';
-    feedback=setTimeout(()=>get('feedback').textContent='',1300);
+    catch {
+      input.select();
+      if(!document.execCommand('copy')) {
+        window.prompt('コマンドをコピーしてください',text);
+        return;
+      }
+    }
+    clearTimeout(timer);
+    button.classList.add('done');
+    button.textContent='完了 ✓';
+    get('feedback').textContent=label+' 欄をコピーしました';
+    timer=setTimeout(clear,850);
   };
 }
 
