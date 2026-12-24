@@ -6,7 +6,7 @@
 <title>リーサルカンパニー子会社｜Lethal Company マップ・屋内の敵出現率・タイマー</title>
 <meta name="description" content="Lethal Companyのプレイ中に使える早見表。12の行き先の地図や注意点、屋内の敵出現率を確認できます。ゲーム内時刻のタイマーとターミナルコマンドのコピー機能付き。屋内の出現率はv81時点。">
 <link rel="canonical" href="https://tools.ranger0.com/lethal/">
-<link rel="icon" href="./favicon.ico">
+<link rel="icon" href="/favicon.ico?v=badge-a1">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#edf5f6;--grid:#dae9ed;--ink:#203e54;--line:#92b1bf;--paper:#fff;--soft:#e2f0f6;--bar:#197d85;--nav:#dcecf4;--accent:#ffce70;--head:#254e68;color-scheme:light}
@@ -99,7 +99,7 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 </head>
 <body>
 <header><div class="wrap">
-<img src="/weld-logo.ico" width="32" height="32" alt="">
+<img src="img/logo.webp" width="32" height="32" alt="">
 <h1>リーサルカンパニー子会社</h1>
 <a href="/">Weld Laboへ戻る</a><button popovertarget="refs" id="links">参考</button><button id="theme">ダーク表示</button>
 </div></header>
@@ -151,18 +151,18 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 <div role="status" id="feedback"></div>
 <script>
 const moons = [
-{"name": "71-Gordion", "nn": "com", "img": "Gordionmap.png", "comment": "敵無し 売り場の近くは騒ぐとたまに勝手に開く", "rows": {}},
-{"name": "Experimentation", "nn": "exp", "img": "Experimentationmap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Bunker Spider": "25.33", "Snare Flea": "22.27", "Hygrodere": "13.54", "Spore Lizard": "12.23", "Hoarding Bug": "12.23", "Thumper": "6.99", "Bracken": "5.68", "Backwater Gunkfish": "0.87", "Ghost Girl": "0.44", "Nutcracker": "0.44"}},
-{"name": "Assurance", "nn": "ass", "img": "Assurancemap.png", "comment": "Forest Keeperは稀", "rows": {"Snare Flea": "26.57", "Hoarding Bug": "22.29", "Bunker Spider": "19.71", "Hygrodere": "8.00", "Thumper": "6.86", "Maneater": "4.29", "Spore Lizard": "4.00", "Bracken": "4.00", "Backwater Gunkfish": "2.86", "Barber": "0.86", "Ghost Girl": "0.29", "Nutcracker": "0.29"}},
-{"name": "Vow", "nn": "vow", "img": "Vowmap.png", "comment": "Forest Keeper高確率\n屋内はBracken率がやや高い", "rows": {"Bracken": "21.11", "Hoarding Bug": "16.62", "Maneater": "13.98", "Snare Flea": "12.66", "Bunker Spider": "10.55", "Hygrodere": "7.39", "Spore Lizard": "5.01", "Backwater Gunkfish": "5.01", "Barber": "3.69", "Thumper": "2.37", "Coil-Head": "1.58"}},
-{"name": "Offense", "nn": "off", "img": "Offensemap.png", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Thumper": "22.22", "Bunker Spider": "18.93", "Hygrodere": "14.40", "Snare Flea": "12.35", "Coil-Head": "11.11", "Hoarding Bug": "6.58", "Backwater Gunkfish": "6.58", "Maneater": "2.88", "Spore Lizard": "2.88", "Bracken": "1.23", "Nutcracker": "0.82"}},
+{"name": "71-Gordion", "nn": "com", "img": "Gordionmap.webp", "comment": "敵無し 売り場の近くは騒ぐとたまに勝手に開く", "rows": {}},
+{"name": "Experimentation", "nn": "exp", "img": "Experimentationmap.webp", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Bunker Spider": "25.33", "Snare Flea": "22.27", "Hygrodere": "13.54", "Spore Lizard": "12.23", "Hoarding Bug": "12.23", "Thumper": "6.99", "Bracken": "5.68", "Backwater Gunkfish": "0.87", "Ghost Girl": "0.44", "Nutcracker": "0.44"}},
+{"name": "Assurance", "nn": "ass", "img": "Assurancemap.webp", "comment": "Forest Keeperは稀", "rows": {"Snare Flea": "26.57", "Hoarding Bug": "22.29", "Bunker Spider": "19.71", "Hygrodere": "8.00", "Thumper": "6.86", "Maneater": "4.29", "Spore Lizard": "4.00", "Bracken": "4.00", "Backwater Gunkfish": "2.86", "Barber": "0.86", "Ghost Girl": "0.29", "Nutcracker": "0.29"}},
+{"name": "Vow", "nn": "vow", "img": "Vowmap.webp", "comment": "Forest Keeper高確率\n屋内はBracken率がやや高い", "rows": {"Bracken": "21.11", "Hoarding Bug": "16.62", "Maneater": "13.98", "Snare Flea": "12.66", "Bunker Spider": "10.55", "Hygrodere": "7.39", "Spore Lizard": "5.01", "Backwater Gunkfish": "5.01", "Barber": "3.69", "Thumper": "2.37", "Coil-Head": "1.58"}},
+{"name": "Offense", "nn": "off", "img": "Offensemap.webp", "comment": "Forest Keeper／Old Birdは稀", "rows": {"Thumper": "22.22", "Bunker Spider": "18.93", "Hygrodere": "14.40", "Snare Flea": "12.35", "Coil-Head": "11.11", "Hoarding Bug": "6.58", "Backwater Gunkfish": "6.58", "Maneater": "2.88", "Spore Lizard": "2.88", "Bracken": "1.23", "Nutcracker": "0.82"}},
 {"name": "March", "nn": "mar", "img": "March-v81.webp", "comment": "非常口は3か所（地図の炎マーク）", "rows": {"Thumper": "18.18", "Backwater Gunkfish": "17.91", "Bunker Spider": "17.63", "Bracken": "12.95", "Snare Flea": "10.47", "Hoarding Bug": "9.92", "Hygrodere": "4.13", "Coil-Head": "2.75", "Spore Lizard": "2.48", "Maneater": "2.48", "Nutcracker": "0.83", "Jester": "0.28"}},
-{"name": "Adamance", "nn": "ada", "img": "Adamance_moon.png", "comment": "Cadaver Growth は開始時に確定出現。通常枠はWikiの掲載値（合計62.33%）。", "rows": {"Bunker Spider": "11.49", "Hoarding Bug": "7.72", "Snare Flea": "7.72", "Hygrodere": "6.78", "Bracken": "6.21", "Spore Lizard": "6.21", "Thumper": "5.08", "Coil-Head": "3.20", "Backwater Gunkfish": "3.20", "Barber": "2.64", "Maneater": "0.94", "Masked": "0.38", "Nutcracker": "0.38", "Jester": "0.19", "Ghost Girl": "0.19"}},
-{"name": "Embrion", "nn": "emb", "img": "Embrion_Map.png", "comment": "Forest Keeper稀 Old Bird超高確率", "rows": {"Hoarding Bug": "27.13", "Hygrodere": "13.25", "Barber": "11.36", "Spore Lizard": "11.04", "Thumper": "9.46", "Coil-Head": "7.89", "Bunker Spider": "7.26", "Nutcracker": "6.94", "Snare Flea": "4.73", "Bracken": "0.95"}},
-{"name": "Rend", "nn": "ren", "img": "Rend_Map_Log_Update_2024011.png", "comment": "Forest Keeperそこそこ", "rows": {"Nutcracker": "23.42", "Jester": "14.05", "Bracken": "11.94", "Bunker Spider": "10.07", "Coil-Head": "10.07", "Snare Flea": "7.26", "Masked": "5.85", "Ghost Girl": "4.68", "Butler": "3.75", "Barber": "2.58", "Backwater Gunkfish": "1.87", "Spore Lizard": "1.64", "Hygrodere": "1.41", "Cadaver Growth": "1.41"}},
+{"name": "Adamance", "nn": "ada", "img": "Adamance_moon.webp", "comment": "Cadaver Growth は開始時に確定出現。通常枠はWikiの掲載値（合計62.33%）。", "rows": {"Bunker Spider": "11.49", "Hoarding Bug": "7.72", "Snare Flea": "7.72", "Hygrodere": "6.78", "Bracken": "6.21", "Spore Lizard": "6.21", "Thumper": "5.08", "Coil-Head": "3.20", "Backwater Gunkfish": "3.20", "Barber": "2.64", "Maneater": "0.94", "Masked": "0.38", "Nutcracker": "0.38", "Jester": "0.19", "Ghost Girl": "0.19"}},
+{"name": "Embrion", "nn": "emb", "img": "Embrion_Map.webp", "comment": "Forest Keeper稀 Old Bird超高確率", "rows": {"Hoarding Bug": "27.13", "Hygrodere": "13.25", "Barber": "11.36", "Spore Lizard": "11.04", "Thumper": "9.46", "Coil-Head": "7.89", "Bunker Spider": "7.26", "Nutcracker": "6.94", "Snare Flea": "4.73", "Bracken": "0.95"}},
+{"name": "Rend", "nn": "ren", "img": "Rend_Map_Log_Update_2024011.webp", "comment": "Forest Keeperそこそこ", "rows": {"Nutcracker": "23.42", "Jester": "14.05", "Bracken": "11.94", "Bunker Spider": "10.07", "Coil-Head": "10.07", "Snare Flea": "7.26", "Masked": "5.85", "Ghost Girl": "4.68", "Butler": "3.75", "Barber": "2.58", "Backwater Gunkfish": "1.87", "Spore Lizard": "1.64", "Hygrodere": "1.41", "Cadaver Growth": "1.41"}},
 {"name": "Dine", "nn": "din", "img": "Dine-v81.webp", "comment": "Forest Keeper率高め Old Bird稀", "rows": {"Butler": "16.35", "Cadaver Growth": "11.54", "Barber": "10.58", "Bracken": "8.65", "Hoarding Bug": "6.73", "Snare Flea": "6.73", "Hygrodere": "6.73", "Jester": "5.77", "Nutcracker": "5.77", "Coil-Head": "4.81", "Bunker Spider": "3.85", "Thumper": "2.88", "Spore Lizard": "2.88", "Ghost Girl": "2.88", "Backwater Gunkfish": "1.92", "Maneater": "1.92"}},
-{"name": "Titan", "nn": "tit", "img": "Titan_Map_Log_Update_20240110.png", "comment": "Forest Keeper率そこそこ Old Bird稀", "rows": {"Nutcracker": "11.64", "Jester": "11.64", "Bracken": "10.16", "Bunker Spider": "9.67", "Coil-Head": "9.67", "Backwater Gunkfish": "9.34", "Thumper": "8.85", "Snare Flea": "8.85", "Hoarding Bug": "6.23", "Masked": "5.25", "Hygrodere": "3.28", "Ghost Girl": "2.79", "Spore Lizard": "2.62"}},
-{"name": "Artifice", "nn": "art", "img": "Artifice_Moon.png", "comment": "Forest Keeperそこそこ Old Bird率高め", "rows": {"Bracken": "7.94", "Bunker Spider": "7.94", "Nutcracker": "7.94", "Hoarding Bug": "7.54", "Jester": "7.30", "Thumper": "7.30", "Butler": "7.22", "Spore Lizard": "7.14", "Masked": "7.06", "Coil-Head": "6.83", "Snare Flea": "6.11", "Hygrodere": "5.79", "Backwater Gunkfish": "3.89", "Barber": "3.41", "Ghost Girl": "2.78", "Cadaver Growth": "2.70", "Maneater": "1.11"}}
+{"name": "Titan", "nn": "tit", "img": "Titan_Map_Log_Update_20240110.webp", "comment": "Forest Keeper率そこそこ Old Bird稀", "rows": {"Nutcracker": "11.64", "Jester": "11.64", "Bracken": "10.16", "Bunker Spider": "9.67", "Coil-Head": "9.67", "Backwater Gunkfish": "9.34", "Thumper": "8.85", "Snare Flea": "8.85", "Hoarding Bug": "6.23", "Masked": "5.25", "Hygrodere": "3.28", "Ghost Girl": "2.79", "Spore Lizard": "2.62"}},
+{"name": "Artifice", "nn": "art", "img": "Artifice_Moon.webp", "comment": "Forest Keeperそこそこ Old Bird率高め", "rows": {"Bracken": "7.94", "Bunker Spider": "7.94", "Nutcracker": "7.94", "Hoarding Bug": "7.54", "Jester": "7.30", "Thumper": "7.30", "Butler": "7.22", "Spore Lizard": "7.14", "Masked": "7.06", "Coil-Head": "6.83", "Snare Flea": "6.11", "Hygrodere": "5.79", "Backwater Gunkfish": "3.89", "Barber": "3.41", "Ghost Girl": "2.78", "Cadaver Growth": "2.70", "Maneater": "1.11"}}
 ];
 const get = id => document.getElementById(id);
 function read(key, fallback) {
@@ -213,7 +213,7 @@ function selectMoon(m) {
     const icon=document.createElement('span');
     const img=new Image();
     img.alt='';
-    img.src='img/ent/'+(enemyImages[name] || name+'.png');
+    img.src='img/ent/'+(enemyImages[name] || name+'.webp');
     icon.append(img);
     const value=document.createElement('b');
     value.textContent=rate+'%';
