@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>リーサルカンパニー子会社｜Lethal Company マップ・屋内の敵出現率・タイマー</title>
-<meta name="description" content="Lethal Companyのプレイ中に使える早見表。12の行き先の地図や注意点、屋内の敵出現率を確認できます。ゲーム内時刻のタイマーとターミナルコマンドのコピー機能付き。屋内の出現率はv81時点。">
+<title>リーサルカンパニー攻略ツール｜マップ・敵出現率・タイマー【Lethal Company】</title>
+<meta name="description" content="Lethal Company（リーサルカンパニー）の非公式攻略ツール。12の行き先の地図、屋内の敵出現率、天候候補の日本語訳を確認できます。ゲーム内時刻の簡易タイマーとターミナルコマンドの編集・コピー機能付き。">
 <link rel="canonical" href="https://tools.ranger0.com/lethal/">
 <link rel="icon" href="/favicon.ico?v=badge-a1">
 <style>
@@ -17,6 +17,16 @@ header{background:var(--nav);border-bottom:3px double var(--line)}
 .wrap{width:min(1140px,97%);margin:auto}
 header .wrap,h2,.row{display:flex;align-items:center;gap:9px}
 header .wrap{padding:7px 0}
+.brand{display:flex;align-items:baseline;gap:12px}
+#refs ul{padding-left:1.3em;margin:10px 0}
+#refs li+li{margin-top:6px}
+#refs p{margin:10px 0}
+#refs nav{font-size:14px}
+@media(max-width:900px){
+ header .wrap{padding:5px 0}
+ .brand{display:block;line-height:1.15}
+ .brand small{font-size:12px}
+}
 h1,h2{margin:0;font-size:18px}
 header img{border-radius:50%;border:1px solid var(--head)}
 a{color:inherit;text-underline-offset:3px}
@@ -64,7 +74,7 @@ border-block:1px solid var(--line);margin-top:10px}
 #enemies b{text-align:right;font-variant-numeric:tabular-nums}
 #empty{padding:16px;text-align:center}
 details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
-#refs{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:min(330px,80vw);padding:16px}
+#refs{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:min(460px,92vw);max-height:88dvh;overflow:auto;padding:18px;line-height:1.6}
 #refs::backdrop{background:#071b3038}
 #refs button{float:right;padding:0 8px;font-size:20px}
 #refs nav{display:grid;gap:8px;margin:12px 0}
@@ -88,9 +98,17 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
  #time{font-size:32px;padding:0}
  #map{height:82vw}
  .commands{grid-template-columns:repeat(2,minmax(0,184px))}
+ }
+@media(max-width:700px){
  h1{font-size:15px}header img{width:24px;height:24px}
- header a{order:3;width:100%;font-size:13px}
- #links{margin-left:auto}#theme{font-size:13px}
+ header .wrap{gap:6px 4px}
+ .brand{width:calc(100% - 30px)}
+ header a,header #links,header #theme{font-size:12px;padding:5px 2px}
+ header a{margin-left:0}
+ #theme{margin-left:auto}
+ #links{margin-left:auto}
+}
+@media(max-width:580px){
  .commands input{font-size:16px;letter-spacing:-.6px}
  .commands button{padding:6px 3px}
 }
@@ -100,10 +118,18 @@ details{font-size:13px;margin-bottom:12px}summary{cursor:pointer}
 <body>
 <header><div class="wrap">
 <img src="img/logo.webp" width="32" height="32" alt="">
-<h1>リーサルカンパニー子会社</h1>
-<a href="/">Weld Laboへ戻る</a><button popovertarget="refs" id="links">参考</button><button id="theme">ダーク表示</button>
+<div class="brand"><h1>リーサルカンパニー子会社</h1><small>Lethal Company 非公式攻略ツール</small></div>
+<a href="/">Weld Laboへ戻る</a><button popovertarget="refs" id="links">このツールについて</button><button id="theme">ダーク表示</button>
 </div></header>
-<div id="refs" popover><strong>参考リンク</strong><button popovertarget="refs" popovertargetaction="hide" aria-label="閉じる">×</button><nav>
+<div id="refs" popover role="dialog" aria-labelledby="about-title"><strong id="about-title">リーサルカンパニー子会社</strong><button popovertarget="refs" popovertargetaction="hide" aria-label="閉じる">×</button>
+<p>『Lethal Company』のプレイ中に、サブモニターで地図や敵の情報を確認できる非公式攻略ツールです。</p>
+<ul>
+<li><b>マップ</b>で行き先を選ぶと、地図・屋内の敵の出現率・天候候補の日本語訳が切り替わります。当日の天候はゲーム内の端末で確認してください。</li>
+<li><b>タイマー</b>は船の扉が開いたら「開始」を押します。ゲームとは同期しないため、ずれたら「−10分」「＋10分」で調整できます。</li>
+<li><b>コマンド</b>は直接編集できます。たとえば <code>flash</code> の後に対象名を入れて「コピー」を押すと、ゲーム内の端末に同じ内容を何度でも貼り付けられます。</li>
+</ul>
+<strong>参考サイト・配信者</strong>
+<nav>
 <a href="https://lethal.miraheze.org/wiki/Moons">Lethal Company Wiki</a>
 <a href="https://www.youtube.com/@canabo1221/videos">かなぼ（YouTube）</a><a id="source" href="https://lethal.miraheze.org/wiki/Moons">選択中のマップ（天候・出現率）</a></nav>
 <details><summary>画像クレジット</summary>
